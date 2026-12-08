@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unique E-Book | Digital Guides & Instant Downloads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121622;
+      --surface-2: #191f30;
+      --border: #262f47;
+      --primary: #00e5ff;
+      --secondary: #8b5cf6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: #041014;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+    }
+
+    .brand span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Buttons */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #00b8d4);
+      color: #041014;
+      box-shadow: 0 4px 14px rgba(0, 229, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline-purple {
+      background: rgba(139, 92, 246, 0.12);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-outline-purple:hover {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #041710;
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 52px 5% 34px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.14), transparent 58%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.12), transparent 45%);
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.9rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 26px;
+      font-size: 1rem;
+    }
+
+    .search-bar {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    input, select, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      width: 100%;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+    }
+
+    .search-bar input {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-bar select {
+      width: 195px;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 1200px;
+      margin: 0 auto 10px;
+      padding: 0 5%;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .trust-strip span strong {
+      color: var(--text);
+    }
+
+    /* Catalog Grid */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 5% 68px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    .cover-wrap {
+      position: relative;
+      height: 215px;
+      background: #0d111c;
+      overflow: hidden;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .cover-wrap img {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(9, 11, 16, 0.88);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .preview-chip {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(18, 22, 34, 0.92);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #e9d5ff;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preview-chip:hover {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-label {
+      color: var(--secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .card-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      margin: 5px 0 8px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex: 1;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 530px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-lg {
+      max-width: 1040px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 1.25rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      background: var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .url-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .url-input-row input[type="text"] {
+      flex: 1;
+    }
+
+    .upload-pill-btn {
+      background: var(--surface);
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .upload-pill-btn:hover {
+      background: rgba(0, 229, 255, 0.12);
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Free Sample Reader Box */
+    .sample-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0 18px;
+    }
+
+    .sample-chapter-title {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .sample-text {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    /* QR Box */
+    .qr-box {
+      background: #ffffff;
+      color: #090b10;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .qr-box img {
+      width: 185px;
+      height: 185px;
+      margin: 8px auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .upi-copy-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+
+    .upi-pill {
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .copy-mini-btn {
+      background: #0f172a;
+      color: #fff;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+
+    /* Stats Bar in Admin */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    /* Tables & Status */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warning);
+    }
+
+    .status-verified {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--success);
+    }
+
+    .status-rejected {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--danger);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #041014;
+      border-color: var(--primary);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .search-bar select {
+        width: 100%;
+      }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+
+    .ssl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .ssl-checkout-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #a7f3d0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .ssl-checkout-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .ssl-checkout-footer svg,
+    .ssl-checkout-banner svg,
+    .ssl-badge svg {
+      flex-shrink: 0;
+      color: var(--success);
+    }
+
+    .upi-app-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .upi-app-btn:hover {
+      background: #1e293b;
+    }
+
+    .utr-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .utr-box label {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .utr-help {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .pending-lock-box {
+      display: none;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .pending-lock-box.active {
+      display: block;
+    }
+
+    .pending-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+    }
+
+    .thumb-mini {
+      width: 44px;
+      height: 44px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #0d111c;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      color: var(--text);
+      padding: 13px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      display: none;
+      font-size: 0.9rem;
+      max-width: 340px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand" onclick="resetFilters()">
+      <div class="brand-icon">UE</div>
+      <span>UNIQUE E-BOOK</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-secondary" onclick="openModal('ordersModal')">My Downloads / Track UTR</button>
+      <button class="btn-secondary" onclick="openAdminGate()">Admin</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-pill">Instant Digital Guides • Direct UPI Checkout</div>
+    <h1>Level Up Your Skills with <span>Unique E-Book</span></h1>
+    <p>Actionable blueprints on YouTube growth, AI automation, esports, and digital business. Inspect free chapter samples, pay directly via UPI, submit your 12-digit UTR, and download once verified.</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search e-books by title, topic, or ID..." oninput="renderCatalog()" />
+      <select id="categoryFilter" onchange="renderCatalog()">
+        <option value="ALL">All Categories (16)</option>
+        <option value="YouTube & Social">YouTube & Social</option>
+        <option value="AI & Automation">AI & Automation</option>
+        <option value="Gaming & Esports">Gaming & Esports</option>
+        <option value="Business & Finance">Business & Finance</option>
+        <option value="Freelancing & Tech">Freelancing & Tech</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <span>⚡ <strong>UPI QR & App</strong> Payment</span>
+    <span>📖 <strong>Free Sample Chapters</strong> Before Purchase</span>
+    <span>🔐 <strong>12-Digit UTR</strong> Verified Unlock</span>
+    <span class="ssl-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      100% Direct UPI • Zero Extra Fees
+    </span>
+  </div>
+
+  <!-- Main Catalog -->
+  <main class="container">
+    <div id="catalogGrid" class="grid"></div>
+  </main>
+
+  <footer>
+    <div style="margin-bottom: 10px;">
+      <span class="ssl-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Direct UPI Verified Checkout • PhonePe / GPay / Paytm Supported
+      </span>
+    </div>
+    <div>&copy; 2026 Unique E-Book. All rights reserved.</div>
+  </footer>
+
+  <!-- Direct UPI + 12-Digit UTR Checkout Modal -->
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Direct UPI Checkout</h3>
+        <button class="close-btn" onclick="closeModal('checkoutModal')">&times;</button>
+      </div>
+      <div class="ssl-checkout-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>100% Direct UPI Payment • UTR Verified Access</span>
+      </div>
+      <div id="checkoutBookSummary" style="margin-bottom: 12px;"></div>
+
+      <form id="checkoutForm" onsubmit="submitUtrOrder(event)">
+        <input type="hidden" id="checkoutBookId" />
+
+        <div class="qr-box">
+          <div style="font-weight: 700; font-size: 0.94rem;">Step 1: Pay Exact Amount via PhonePe / GPay / Paytm</div>
+          <img id="upiQrImg" alt="UPI Payment QR Code" />
+          <div class="upi-copy-row">
+            <span class="upi-pill" id="displayUpiId"></span>
+            <button type="button" class="copy-mini-btn" onclick="copyUpiId()">Copy UPI</button>
+          </div>
+          <a id="upiDeepLinkBtn" href="#" class="upi-app-btn">Open PhonePe / GPay / Paytm App</a>
+          <div style="font-size: 0.77rem; color: #475569; margin-top: 7px;">After payment succeeds, copy the 12-digit UTR / UPI Reference No. from your payment receipt</div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label>Your Full Name *</label>
+            <input type="text" id="buyerName" required placeholder="Enter full name" />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Mobile Number *</label>
+            <input type="tel" id="buyerPhone" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address (Optional)</label>
+          <input type="email" id="buyerEmail" placeholder="you@example.com" />
+        </div>
+
+        <div class="utr-box">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Step 2: 12-Digit UPI UTR / Reference Number *</label>
+            <input type="text" id="buyerUtr" required pattern="[0-9]{12}" maxlength="12" inputmode="numeric" placeholder="Enter exact 12-digit UTR (e.g. 612345678901)" />
+            <div class="utr-help">Download remains locked until your 12-digit UTR payment is verified in Admin.</div>
+          </div>
+        </div>
+
+        <button type="submit" id="payNowSubmitBtn" class="btn-primary" style="width: 100%; padding: 13px; font-size: 0.96rem;">🔒 Submit 12-Digit UTR for Verification</button>
+        <div class="ssl-checkout-footer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>PhonePe / GPay / Paytm Supported • Duplicate UTRs Automatically Blocked</span>
+        </div>
+      </form>
+
+      <div id="pendingLockBox" class="pending-lock-box">
+        <div class="pending-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div style="font-size:1.12rem; font-weight:800; color:var(--text);">UTR Submitted — Pending Verification</div>
+        <div id="pendingOrderMeta" style="font-size:0.84rem; color:var(--muted); margin:6px 0 14px;"></div>
+        <div style="font-size:0.83rem; color:#fcd34d; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); padding:10px; border-radius:9px; margin-bottom:14px;">
+          Your e-book download is currently <strong>locked</strong> until our team verifies your 12-digit UTR payment. Check status anytime under <strong>My Downloads / Track UTR</strong>.
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('checkoutModal'); openModal('ordersModal'); lookupCustomerOrders();">Track Order & Download Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Orders & UTR Status Lookup Modal -->
+  <div id="ordersModal" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>My E-Book Orders & UTR Verification Status</h3>
+        <button class="close-btn" onclick="closeModal('ordersModal')">&times;</button>
+      </div>
+      <div class="form-group" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <input type="text" id="lookupInput" style="flex:1; min-width:220px;" placeholder="Enter your 10-digit Mobile Number, 12-digit UTR, or Order ID..." />
+        <button class="btn-primary" onclick="lookupCustomerOrders()">Check Status / Download</button>
+      </div>
+      <div id="customerOrdersResult" class="table-wrap">
+        <p style="padding:14px; color:var(--muted);">Enter your 10-digit mobile number or 12-digit UTR above. Once Admin approves your UTR, your green <strong>Download E-Book</strong> button will appear here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Sample Preview Modal -->
+  <div id="sampleModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="sampleModalTitle">Free Chapter Preview</h3>
+        <button class="close-btn" onclick="closeModal('sampleModal')">&times;</button>
+      </div>
+      <div id="sampleModalMeta" style="font-size:0.82rem; color:var(--muted);"></div>
+      <div class="sample-box">
+        <div class="sample-chapter-title">Included Excerpt</div>
+        <div class="sample-text" id="sampleModalText"></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn-secondary" onclick="closeModal('sampleModal')">Close</button>
+        <button type="button" class="btn-primary" id="sampleBuyBtn">Buy Full E-Book</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Admin Access Gate -->
+  <div id="adminLoginModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3>Admin Access</h3>
+        <button class="close-btn" onclick="closeModal('adminLoginModal')">&times;</button>
+      </div>
+      <form onsubmit="verifyAdmin(event)">
+        <div class="form-group">
+          <label>Access Key</label>
+          <input type="password" id="adminPassInput" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Unlock Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminDashboardModal" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>Unique E-Book — Admin Dashboard</h3>
+        <button class="close-btn" onclick="closeModal('adminDashboardModal')">&times;</button>
+      </div>
+
+      <!-- Live Store Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Verified Revenue</div>
+          <div class="stat-value" id="statRevenue">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Verified Orders</div>
+          <div class="stat-value" style="color:var(--success);" id="statVerified">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending UTRs</div>
+          <div class="stat-value" style="color:var(--warning);" id="statPending">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Published Books</div>
+          <div class="stat-value" style="color:#c4b5fd;" id="statBooks">0</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="btn-secondary tab-btn active" onclick="switchAdminTab('ordersTab', this)">UTR Orders (<span id="orderCountBadge">0</span>)</button>
+        <button class="btn-secondary tab-btn" onclick="switchAdminTab('booksTab', this)">Manage E-Books</button>
+        <button class="btn-secondary tab-btn" onclick="switchAdminTab('settingsTab', this)">UPI & Store Settings</button>
+      </div>
+
+      <!-- Tab 1: UTR Orders Verification -->
+      <div id="ordersTab" class="admin-section active">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap;">
+          <span style="color: var(--muted); font-size: 0.88rem;">Verify the 12-digit UTR in your PhonePe/Bank app, then click <strong>Approve</strong> to unlock the customer's download.</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-secondary btn-sm" id="syncOrdersBtn" onclick="pullOrdersFromSheet()" style="display:none;">Sync Sheet Orders</button>
+            <button class="btn-danger btn-sm" onclick="clearAllOrders()">Delete All Orders</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>E-Book</th>
+                <th>Amount</th>
+                <th>12-Digit UTR</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Add / Edit / Delete E-Books -->
+      <div id="booksTab" class="admin-section">
+        <form id="addBookForm" onsubmit="saveBookForm(event)" style="background: var(--surface-2); padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <h4 id="bookFormHeading">Add New E-Book</h4>
+            <button type="button" id="cancelEditBookBtn" class="btn-secondary btn-sm" style="display:none;" onclick="cancelEditBook()">Cancel Edit</button>
+          </div>
+          <input type="hidden" id="editingBookId" value="" />
+
+          <div class="two-col">
+            <div class="form-group">
+              <label>E-Book Title *</label>
+              <input type="text" id="bookTitle" required placeholder="e.g. YouTube Monetization Blueprint 2026" />
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="bookCategory">
+                <option value="YouTube & Social">YouTube & Social</option>
+                <option value="AI & Automation">AI & Automation</option>
+                <option value="Gaming & Esports">Gaming & Esports</option>
+                <option value="Business & Finance">Business & Finance</option>
+                <option value="Freelancing & Tech">Freelancing & Tech</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="form-group">
+              <label>Price (₹ INR) *</label>
+              <input type="number" id="bookPrice" required min="1" placeholder="199" />
+            </div>
+            <div class="form-group">
+              <label>Format & Pages *</label>
+              <input type="text" id="bookMeta" required placeholder="PDF • 85 Pages" />
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="form-group">
+              <label>Cover Image URL or Upload Image *</label>
+              <div class="url-input-row">
+                <input type="text" id="bookCover" required placeholder="https://... or images/cover.jpg" />
+                <label class="upload-pill-btn" style="margin:0;">
+                  📁 Upload
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleCoverFileUpload(event)" />
+                </label>
+              </div>
+              <div class="field-hint">Paste any image URL, Google Drive image link, local path, or upload a cover photo.</div>
+            </div>
+
+            <div class="form-group">
+              <label>E-Book / Book Download URL or Upload PDF *</label>
+              <div class="url-input-row">
+                <input type="text" id="bookDownloadUrl" required placeholder="https://drive.google.com/... or book.pdf" />
+                <label class="upload-pill-btn" style="margin:0;">
+                  📄 Upload PDF
+                  <input type="file" accept=".pdf,.epub,.zip" style="display:none;" onchange="handleBookFileUpload(event)" />
+                </label>
+              </div>
+              <div class="field-hint">Supports Google Drive links (auto-converts to direct download), any web URL, or small PDFs (&lt;2MB).</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Short Description *</label>
+            <textarea id="bookDesc" rows="2" required placeholder="What will the reader learn from this e-book?"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Free Sample Chapter Excerpt (Optional)</label>
+            <textarea id="bookSample" rows="3" placeholder="Paste a short chapter preview so visitors can read before buying..."></textarea>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="submit" id="saveBookSubmitBtn" class="btn-primary">+ Publish E-Book</button>
+            <button type="button" class="btn-secondary" onclick="resetDefaultBooks()">Reset Default 16 Books</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cover</th>
+                <th>ID & Title</th>
+                <th>Price</th>
+                <th>Book Download URL</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBooksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: UPI & Store Settings -->
+      <div id="settingsTab" class="admin-section">
+        <form onsubmit="saveStoreSettings(event)" style="max-width: 560px;">
+          <div class="form-group">
+            <label>Merchant / Payee Name</label>
+            <input type="text" id="settingPayeeName" required />
+          </div>
+          <div class="form-group">
+            <label>UPI ID (for QR & App Payment)</label>
+            <input type="text" id="settingUpiId" required />
+          </div>
+          <div class="form-group">
+            <label>Google Apps Script Web App URL (Optional Cloud Sync)</label>
+            <input type="text" id="settingSheetWebhook" placeholder="https://script.google.com/macros/s/.../exec" />
+            <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Leave blank to run locally in browser storage, or paste a Google Apps Script URL to sync UTR orders across devices.</div>
+          </div>
+          <div class="form-group">
+            <label>Change Admin Access Key</label>
+            <input type="password" id="settingNewPass" placeholder="Leave blank to keep current access key" autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn-primary">Save UPI & Store Settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      BOOKS: 'unique_ebook_catalog_v4',
+      ORDERS: 'unique_ebook_orders_v4',
+      SETTINGS: 'unique_ebook_settings_v4'
+    };
+
+    const DEFAULT_SETTINGS = {
+      payeeName: 'Unique E-Book',
+      upiId: '7794828875-3@ibl',
+      adminPass: 'lokesh123',
+      sheetWebhook: ''
+    };
+
+    const DEFAULT_BOOKS = [
+      {
+        id: 'EB-101',
+        title: 'YouTube Monetization & Viral Shorts Blueprint',
+        category: 'YouTube & Social',
+        price: 199,
+        meta: 'PDF • 74 Pages',
+        cover: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Step-by-step system to hit 1,000 subscribers, 4,000 watch hours, and high-retention 3D animated Shorts.',
+        sample: 'Chapter 1: The 3-Second Retention Hook\n\nMost Shorts fail in the first 1.8 seconds because they start with slow intros. Open immediately with visual contrast and an unresolved question.\n\n1. Pattern Interrupt: Change camera framing or lighting every 2.5 seconds.\n2. Loop Engineering: End your final sentence so it flows grammatically back into your opening line.'
+      },
+      {
+        id: 'EB-102',
+        title: 'Instagram Reels Algorithm & Organic Growth Secrets',
+        category: 'YouTube & Social',
+        price: 179,
+        meta: 'PDF • 68 Pages',
+        cover: 'https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Master 3-second visual hooks, retention pacing, and converting reel viewers into loyal followers.',
+        sample: 'Module 1: Send-Per-Reach Optimization\n\nInstagram prioritizes shares (DM sends) over likes. Structure every 20-second reel around a relatable moment that viewers immediately tag a friend in.'
+      },
+      {
+        id: 'EB-103',
+        title: 'High-CTR Thumbnail & Viral Title Psychology',
+        category: 'YouTube & Social',
+        price: 149,
+        meta: 'PDF + PSD Templates • 55 Pages',
+        cover: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Color contrast rules, curiosity-gap headlines, and mobile-first thumbnail layouts that double clicks.',
+        sample: 'Rule #3: The 3-Element Limit\n\nOn mobile screens, thumbnails shrink to 160px wide. Never place more than 3 visual elements: 1 expressive subject, 1 focal object, and 3 bold words maximum.'
+      },
+      {
+        id: 'EB-104',
+        title: 'Faceless YouTube Automation Channel Playbook',
+        category: 'YouTube & Social',
+        price: 229,
+        meta: 'PDF • 88 Pages',
+        cover: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Build profitable niche channels without showing your face using script templates and AI workflows.',
+        sample: 'Chapter 2: High-RPM Niche Selection\n\nCompare evergreen educational niches, 3D animated storytelling, and tech explainers to maximize AdSense RPM and affiliate conversions.'
+      },
+      {
+        id: 'EB-105',
+        title: '3D AI Animation & Reel Mastery Prompt Pack',
+        category: 'AI & Automation',
+        price: 249,
+        meta: 'PDF + Prompt Vault • 92 Pages',
+        cover: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: '150+ tested 9:16 Pixar & cyberpunk character prompts, camera angles, and comedic story arcs.',
+        sample: 'Prompt Formula #14: Cinematic Stylized Character\n\n"3D stylized animated scene, expressive lighting, volumetric rim glow, shallow depth of field, 9:16 vertical framing, Unreal Engine 5 render aesthetic, rich color grading."'
+      },
+      {
+        id: 'EB-106',
+        title: 'AI Voiceover, Dubbing & Mobile Video Editing Guide',
+        category: 'AI & Automation',
+        price: 189,
+        meta: 'PDF • 64 Pages',
+        cover: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Create expressive character voices, clean sound effects, and fast transitions right from your phone.',
+        sample: 'Workflow Step 4: Vocal Pacing & Subtitles\n\nTrim breathing pauses between sentences down to 0.12 seconds and sync dynamic word-by-word captions at eye level.'
+      },
+      {
+        id: 'EB-107',
+        title: 'ChatGPT & Gemini Mega Prompt Engineering Bible',
+        category: 'AI & Automation',
+        price: 199,
+        meta: 'PDF • 110 Pages',
+        cover: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: '300+ copy-paste prompts for coding websites, writing viral scripts, marketing ads, and study notes.',
+        sample: 'Framework: Role + Context + Constraints + Output Format\n\nAssign a domain specialist role, feed target audience context, set strict word/tone limits, and demand structured deliverables.'
+      },
+      {
+        id: 'EB-108',
+        title: 'AI Commercial Ad Maker for Local Businesses',
+        category: 'AI & Automation',
+        price: 249,
+        meta: 'PDF + Scripts • 70 Pages',
+        cover: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Produce 20s and 30s AI promo reels for shops, cafes, and showrooms and charge ₹1,000–₹5,000 per ad.',
+        sample: 'Pitch Script for Retail Showrooms\n\nShow a 15-second sample reel featuring the shop name, festive discount hook, and local landmark callout to close clients on the first visit.'
+      },
+      {
+        id: 'EB-109',
+        title: 'Pro Mobile Gaming Sensitivity & Headshot Mastery',
+        category: 'Gaming & Esports',
+        price: 129,
+        meta: 'PDF • 48 Pages',
+        cover: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Custom HUD layouts, drag-shot mechanics, DPI tuning, and squad clash tactics for battle royale games.',
+        sample: 'Chapter 1: 3-Finger & 4-Finger Claw Ergonomics\n\nSeparate movement, scope, and jump triggers so your right thumb is dedicated 100% to micro-aim tracking.'
+      },
+      {
+        id: 'EB-110',
+        title: 'Gaming YouTube & Live Stream Growth Formula',
+        category: 'Gaming & Esports',
+        price: 169,
+        meta: 'PDF • 62 Pages',
+        cover: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Turn gameplay highlights into viral montages, set up clean stream overlays, and build a loyal clan.',
+        sample: 'Montage Blueprint: Beat-Synced Cuts\n\nCut 6 frames before the snare hit and add subtle velocity ramping on every clutch elimination.'
+      },
+      {
+        id: 'EB-111',
+        title: 'How to Host Profitable Local & Online Esports Tournaments',
+        category: 'Gaming & Esports',
+        price: 199,
+        meta: 'PDF + Bracket Sheets • 58 Pages',
+        cover: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Complete blueprint for squad registration, point tables, prize pool math, and promo poster design.',
+        sample: 'Section 3: 12-Squad Clash Point System\n\nBalance placement points and kill points so teams play aggressively from Zone 1 through the final circle.'
+      },
+      {
+        id: 'EB-112',
+        title: 'Zero-Investment Digital Product Launch Playbook',
+        category: 'Business & Finance',
+        price: 149,
+        meta: 'PDF & EPUB • 60 Pages',
+        cover: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Package your knowledge into e-books, prompt packs, and templates and sell them 24/7 via UPI.',
+        sample: 'Module 2: Validating Your Niche in 24 Hours\n\nLook at the top 20 repeated questions in your niche comments—each recurring pain point is a chapter in a ₹149–₹299 digital guide.'
+      },
+      {
+        id: 'EB-113',
+        title: 'WhatsApp & Instagram Marketing for Local Shops',
+        category: 'Business & Finance',
+        price: 159,
+        meta: 'PDF • 52 Pages',
+        cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Use WhatsApp Catalogs, broadcast offers, and local reel ads to bring daily walk-in customers.',
+        sample: 'Strategy #1: The QR Repeat-Buyer Loop\n\nPlace a billing-counter QR code offering a ₹50 instant voucher on their next visit when customers save your WhatsApp Business number.'
+      },
+      {
+        id: 'EB-114',
+        title: 'Smart Money Management & Side-Hustle Budgeting',
+        category: 'Business & Finance',
+        price: 139,
+        meta: 'PDF • 50 Pages',
+        cover: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Track creator income, reinvest profits into better gear, and build emergency savings step by step.',
+        sample: 'The 50/30/20 Creator Split\n\nAllocate 50% to essentials, 30% to growth tools/ads, and 20% to liquid emergency reserves before lifestyle upgrades.'
+      },
+      {
+        id: 'EB-115',
+        title: 'Build & Sell Websites Using AI Without Coding',
+        category: 'Freelancing & Tech',
+        price: 249,
+        meta: 'PDF • 84 Pages',
+        cover: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Generate single-file storefronts, booking portals, and QR payment sites and host them free on GitHub.',
+        sample: 'Chapter 4: Deploying in 60 Seconds\n\nBundle HTML, CSS, and JS into a single responsive index.html and deploy on GitHub Pages or Netlify with zero monthly server fees.'
+      },
+      {
+        id: 'EB-116',
+        title: 'Canva Pro & Mobile Poster Design Masterclass',
+        category: 'Freelancing & Tech',
+        price: 149,
+        meta: 'PDF • 56 Pages',
+        cover: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=700&q=80',
+        downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+        desc: 'Design tournament flyers, festival banners, logos, and e-book covers in minutes using free tools.',
+        sample: 'Typography Pairing Formula\n\nCombine one heavy geometric display font for headlines with a clean sans-serif body font and maintain at least 25% negative space.'
+      }
+    ];
+
+    let confirmClearArmed = false;
+
+    /* Normalize any URL (Google Drive share link, relative path, missing https://, or Data URL) */
+    function normalizeAssetUrl(rawUrl, isDownload = false) {
+      if (!rawUrl) return '';
+      let url = rawUrl.trim();
+
+      if (url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('./') || url.startsWith('../') || url.startsWith('/')) {
+        return url;
+      }
+
+      // Google Drive /file/d/FILE_ID/... -> direct image or direct download
+      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveFileMatch) {
+        const id = driveFileMatch[1];
+        return isDownload
+          ? `https://drive.google.com/uc?export=download&id=${id}`
+          : `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+      }
+
+      // Google Drive ?id=FILE_ID
+      const driveIdMatch = url.match(/drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveIdMatch) {
+        const id = driveIdMatch[1];
+        return isDownload
+          ? `https://drive.google.com/uc?export=download&id=${id}`
+          : `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+      }
+
+      // Add https:// if user entered a domain like "example.com/book.pdf"
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url) && /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/|$)/.test(url)) {
+        url = 'https://' + url;
+      }
+
+      return url;
+    }
+
+    function getSettings() {
+      try {
+        return { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS)) || {}) };
+      } catch (e) {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function getBooks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.BOOKS);
+        if (!saved) {
+          localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(DEFAULT_BOOKS));
+          return [...DEFAULT_BOOKS];
+        }
+        return JSON.parse(saved);
+      } catch (e) {
+        return [...DEFAULT_BOOKS];
+      }
+    }
+
+    function saveBooksToStorage(books) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(books));
+        return true;
+      } catch (e) {
+        showToast('Browser storage full! Use a Google Drive / web URL instead of a large local file.');
+        return false;
+      }
+    }
+
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.style.display = 'none';
+      }, 3600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove('active');
+        }
+      });
+    });
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'ALL';
+      renderCatalog();
+    }
+
+    // Render Storefront Catalog
+    function renderCatalog() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cat = document.getElementById('categoryFilter').value;
+      const books = getBooks().filter(b => {
+        const matchCat = cat === 'ALL' || b.category === cat;
+        const matchText =
+          b.title.toLowerCase().includes(query) ||
+          b.desc.toLowerCase().includes(query) ||
+          b.id.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      const grid = document.getElementById('catalogGrid');
+      if (!books.length) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:32px 0;">No e-books match "${query}". Try clearing your search filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = books.map(book => {
+        const coverSrc = normalizeAssetUrl(book.cover, false);
+        return `
+          <div class="card">
+            <div class="cover-wrap">
+              <span class="badge">${book.meta.split('•')[0].trim()}</span>
+              <button type="button" class="preview-chip" onclick="openSamplePreview('${book.id}')">📖 Free Sample</button>
+              <img src="${coverSrc}" alt="${book.title}" onerror="this.src='https://placehold.co/600x400/121622/00e5ff?text=Unique+E-Book'" />
+            </div>
+            <div class="card-body">
+              <div class="cat-label">${book.category}</div>
+              <div class="card-title">${book.title}</div>
+              <div class="card-desc">${book.desc}</div>
+              <div class="meta-row">
+                <span>ID: ${book.id}</span>
+                <span>${book.meta}</span>
+              </div>
+              <div class="price-row">
+                <div class="price">₹${book.price}</div>
+                <div class="card-actions">
+                  <button type="button" class="btn-outline-purple btn-sm" onclick="openSamplePreview('${book.id}')">Sample</button>
+                  <button type="button" class="btn-primary" onclick="startCheckout('${book.id}')">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSamplePreview(bookId) {
+      const book = getBooks().find(b => b.id === bookId);
+      if (!book) return;
+      document.getElementById('sampleModalTitle').textContent = book.title;
+      document.getElementById('sampleModalMeta').textContent = `${book.category} • ${book.meta} • ₹${book.price}`;
+      document.getElementById('sampleModalText').textContent =
+        book.sample || 'Preview excerpt not added yet. Purchase the full guide for instant access to all chapters and templates.';
+      document.getElementById('sampleBuyBtn').onclick = () => {
+        closeModal('sampleModal');
+        startCheckout(book.id);
+      };
+      openModal('sampleModal');
+    }
+
+    // Checkout & 12-Digit UTR Submission
+    function startCheckout(bookId) {
+      const book = getBooks().find(b => b.id === bookId);
+      const settings = getSettings();
+      if (!book) return;
+
+      document.getElementById('checkoutForm').reset();
+      document.getElementById('checkoutForm').style.display = 'block';
+      document.getElementById('pendingLockBox').classList.remove('active');
+
+      document.getElementById('checkoutBookId').value = book.id;
+      document.getElementById('payNowSubmitBtn').textContent = `🔒 Submit UTR for ₹${book.price} Order`;
+
+      document.getElementById('checkoutBookSummary').innerHTML = `
+        <div style="background:var(--surface-2); padding:13px; border-radius:11px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-weight:700; font-size:0.96rem;">${book.title}</div>
+            <div style="font-size:0.8rem; color:var(--muted);">${book.meta} • ${book.id}</div>
+          </div>
+          <div style="font-size:1.3rem; font-weight:800; color:var(--primary); white-space:nowrap;">₹${book.price}</div>
+        </div>
+      `;
+
+      const upiUri = `upi://pay?pa=${encodeURIComponent(settings.upiId)}&pn=${encodeURIComponent(settings.payeeName)}&am=${book.price}&cu=INR&tn=${encodeURIComponent(book.id)}`;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+
+      document.getElementById('upiQrImg').src = qrApi;
+      document.getElementById('displayUpiId').textContent = settings.upiId;
+      document.getElementById('upiDeepLinkBtn').href = upiUri;
+
+      openModal('checkoutModal');
+    }
+
+    function copyUpiId() {
+      const upiText = document.getElementById('displayUpiId').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = upiText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copied UPI ID: ${upiText}`);
+    }
+
+    async function syncOrderToWebhook(order) {
+      const { sheetWebhook } = getSettings();
+      if (!sheetWebhook) return;
+      try {
+        await fetch(sheetWebhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'createOrder', order })
+        });
+      } catch (err) {
+        console.warn('Webhook sync skipped:', err);
+      }
+    }
+
+    function submitUtrOrder(e) {
+      e.preventDefault();
+      const bookId = document.getElementById('checkoutBookId').value;
+      const book = getBooks().find(b => b.id === bookId);
+      if (!book) return;
+
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      const utr = document.getElementById('buyerUtr').value.trim();
+
+      if (!/^\d{10}$/.test(phone)) {
+        showToast('Please enter a valid 10-digit mobile number.');
+        return;
+      }
+
+      if (!/^\d{12}$/.test(utr)) {
+        showToast('Please enter a valid 12-digit numeric UTR number.');
+        return;
+      }
+
+      const orders = getOrders();
+      if (orders.some(o => o.utr === utr)) {
+        showToast('This 12-digit UTR has already been submitted.');
+        return;
+      }
+
+      const newOrder = {
+        orderId: 'UEB-' + Math.floor(100000 + Math.random() * 900000),
+        bookId: book.id,
+        bookTitle: book.title,
+        downloadUrl: normalizeAssetUrl(book.downloadUrl, true),
+        amount: book.price,
+        name,
+        phone,
+        email,
+        utr,
+        status: 'Pending',
+        createdAt: new Date().toLocaleString()
+      };
+
+      orders.unshift(newOrder);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      syncOrderToWebhook(newOrder);
+
+      document.getElementById('checkoutForm').style.display = 'none';
+      document.getElementById('pendingOrderMeta').innerHTML =
+        `Order <strong>${newOrder.orderId}</strong> • 12-Digit UTR: <code>${newOrder.utr}</code> • Amount: ₹${newOrder.amount}`;
+      document.getElementById('pendingLockBox').classList.add('active');
+      document.getElementById('lookupInput').value = phone;
+
+      showToast('12-digit UTR submitted! Locked until Admin verification.');
+    }
+
+    // Customer Order & UTR Lookup (Always pulls latest book downloadUrl if updated in Admin)
+    function lookupCustomerOrders() {
+      const q = document.getElementById('lookupInput').value.trim();
+      const box = document.getElementById('customerOrdersResult');
+      if (!q) {
+        box.innerHTML = `<p style="padding:14px; color:var(--muted);">Enter your 10-digit mobile number, 12-digit UTR, or Order ID to check verification status.</p>`;
+        return;
+      }
+
+      const currentBooks = getBooks();
+      const matches = getOrders().filter(o =>
+        o.phone === q ||
+        o.utr === q ||
+        o.orderId.toLowerCase() === q.toLowerCase()
+      );
+
+      if (!matches.length) {
+        box.innerHTML = `<p style="padding:14px; color:var(--warning);">No orders found for "${q}". Check your 10-digit mobile number or 12-digit UTR.</p>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>E-Book</th>
+              <th>12-Digit UTR</th>
+              <th>Status</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${matches.map(o => {
+              const statusClass = o.status.toLowerCase();
+              const latestBook = currentBooks.find(b => b.id === o.bookId);
+              const activeDownloadUrl = normalizeAssetUrl(latestBook ? latestBook.downloadUrl : o.downloadUrl, true);
+              const isDataFile = activeDownloadUrl.startsWith('data:');
+              return `
+                <tr>
+                  <td><strong>${o.orderId}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${o.createdAt}</span></td>
+                  <td>${o.bookTitle} (₹${o.amount})</td>
+                  <td><code>${o.utr}</code></td>
+                  <td><span class="status status-${statusClass}">${o.status}</span></td>
+                  <td>
+                    ${o.status === 'Verified'
+                      ? `<a href="${activeDownloadUrl}" ${isDataFile ? `download="${o.bookId}.pdf"` : 'target="_blank" rel="noopener"'} style="text-decoration:none;"><button type="button" class="btn-success btn-sm">⬇️ Download E-Book</button></a>`
+                      : `<span style="font-size:0.8rem;color:var(--muted);">${o.status === 'Rejected' ? '❌ Invalid / Unpaid UTR' : '🔒 Locked (Awaiting UTR Approval)'}</span>`}
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // Admin Portal
+    function openAdminGate() {
+      document.getElementById('adminPassInput').value = '';
+      openModal('adminLoginModal');
+      setTimeout(() => document.getElementById('adminPassInput').focus(), 80);
+    }
+
+    function verifyAdmin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('adminPassInput').value;
+      if (entered === getSettings().adminPass) {
+        closeModal('adminLoginModal');
+        loadAdminData();
+        openModal('adminDashboardModal');
+      } else {
+        showToast('Incorrect access key.');
+      }
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function loadAdminData() {
+      const orders = getOrders();
+      const books = getBooks();
+      const settings = getSettings();
+
+      const verifiedOrders = orders.filter(o => o.status === 'Verified');
+      const pendingOrders = orders.filter(o => o.status === 'Pending');
+      const verifiedRevenue = verifiedOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+      document.getElementById('statRevenue').textContent = `₹${verifiedRevenue}`;
+      document.getElementById('statVerified').textContent = verifiedOrders.length;
+      document.getElementById('statPending').textContent = pendingOrders.length;
+      document.getElementById('statBooks').textContent = books.length;
+      document.getElementById('orderCountBadge').textContent = orders.length;
+
+      document.getElementById('syncOrdersBtn').style.display = settings.sheetWebhook ? 'inline-flex' : 'none';
+
+      // Render Admin UTR Orders
+      const ordersBody = document.getElementById('adminOrdersBody');
+      ordersBody.innerHTML = orders.length ? orders.map(o => {
+        const statusClass = o.status.toLowerCase();
+        return `
+          <tr>
+            <td><strong>${o.orderId}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${o.createdAt}</span></td>
+            <td>${o.name}<br><span style="font-size:0.78rem;color:var(--muted);">${o.phone}${o.email ? ' • ' + o.email : ''}</span></td>
+            <td>${o.bookTitle}</td>
+            <td>₹${o.amount}</td>
+            <td><code>${o.utr}</code></td>
+            <td><span class="status status-${statusClass}">${o.status}</span></td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-success btn-sm" onclick="updateOrderStatus('${o.orderId}', 'Verified')">Approve</button>
+                <button type="button" class="btn-secondary btn-sm" onclick="updateOrderStatus('${o.orderId}', 'Rejected')">Reject</button>
+                <button type="button" class="btn-danger btn-sm" onclick="deleteOrder('${o.orderId}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No UTR orders submitted yet.</td></tr>`;
+
+      // Render Admin Books with Cover Preview, Test Link & Edit Button
+      const booksBody = document.getElementById('adminBooksBody');
+      booksBody.innerHTML = books.length ? books.map(b => {
+        const coverSrc = normalizeAssetUrl(b.cover, false);
+        const dlSrc = normalizeAssetUrl(b.downloadUrl, true);
+        const isPlaceholder = b.downloadUrl.includes('w3.org/WAI/ER/tests');
+        const shortUrl = b.downloadUrl.startsWith('data:')
+          ? 'Uploaded Local File'
+          : (b.downloadUrl.length > 36 ? b.downloadUrl.slice(0, 36) + '...' : b.downloadUrl);
+
+        return `
+          <tr>
+            <td><img class="thumb-mini" src="${coverSrc}" alt="" onerror="this.src='https://placehold.co/80x80/121622/00e5ff?text=Book'" /></td>
+            <td>
+              <code>${b.id}</code> • <span style="color:var(--secondary);font-size:0.75rem;font-weight:700;">${b.category}</span><br>
+              <strong>${b.title}</strong><br>
+              <span style="font-size:0.76rem;color:var(--muted);">₹${b.price} • ${b.meta}</span>
+            </td>
+            <td><strong>₹${b.price}</strong></td>
+            <td>
+              <div style="font-size:0.76rem; color:${isPlaceholder ? 'var(--warning)' : 'var(--success)'}; margin-bottom:4px;">
+                ${isPlaceholder ? '⚠️ Sample Placeholder Link' : '✅ ' + shortUrl}
+              </div>
+              <a href="${dlSrc}" ${dlSrc.startsWith('data:') ? `download="${b.id}.pdf"` : 'target="_blank" rel="noopener"'} style="text-decoration:none;">
+                <button type="button" class="btn-secondary btn-sm">Test Book Link</button>
+              </a>
+            </td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary btn-sm" onclick="editBook('${b.id}')">Edit URLs</button>
+                <button type="button" class="btn-danger btn-sm" onclick="deleteBook('${b.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">No e-books published.</td></tr>`;
+
+      // Populate Settings
+      document.getElementById('settingPayeeName').value = settings.payeeName;
+      document.getElementById('settingUpiId').value = settings.upiId;
+      document.getElementById('settingSheetWebhook').value = settings.sheetWebhook || '';
+    }
+
+    function updateOrderStatus(orderId, status) {
+      const orders = getOrders().map(o => o.orderId === orderId ? { ...o, status } : o);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      loadAdminData();
+      showToast(`Order ${orderId} marked as ${status}.`);
+    }
+
+    function deleteOrder(orderId) {
+      const orders = getOrders().filter(o => o.orderId !== orderId);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      loadAdminData();
+      showToast(`Order ${orderId} deleted.`);
+    }
+
+    function clearAllOrders() {
+      if (!confirmClearArmed) {
+        confirmClearArmed = true;
+        showToast('Click "Delete All Orders" again within 4s to confirm.');
+        setTimeout(() => { confirmClearArmed = false; }, 4000);
+        return;
+      }
+      confirmClearArmed = false;
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify([]));
+      loadAdminData();
+      showToast('All orders deleted.');
+    }
+
+    async function pullOrdersFromSheet() {
+      const { sheetWebhook } = getSettings();
+      if (!sheetWebhook) return;
+      try {
+        showToast('Syncing orders from Google Sheet...');
+        const res = await fetch(sheetWebhook);
+        const data = await res.json();
+        if (Array.isArray(data.orders)) {
+          localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(data.orders));
+          loadAdminData();
+          showToast('Orders synced from Google Sheet.');
+        }
+      } catch (e) {
+        showToast('Could not fetch from Google Sheet URL.');
+      }
+    }
+
+    /* Local Cover Image Upload with Canvas Resize */
+    function handleCoverFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxW = 700;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById('bookCover').value = canvas.toDataURL('image/jpeg', 0.82);
+          showToast('Cover image loaded!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Local PDF/EPUB Upload (<2MB for localStorage safety) */
+    function handleBookFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('File is over 2MB. Upload it to Google Drive and paste the share link instead.');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        document.getElementById('bookDownloadUrl').value = ev.target.result;
+        showToast(`Loaded "${file.name}" (${Math.round(file.size / 1024)} KB)!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Edit Existing Book in Admin */
+    function editBook(bookId) {
+      const book = getBooks().find(b => b.id === bookId);
+      if (!book) return;
+
+      document.getElementById('editingBookId').value = book.id;
+      document.getElementById('bookFormHeading').textContent = `Editing ${book.id}: ${book.title}`;
+      document.getElementById('cancelEditBookBtn').style.display = 'inline-flex';
+      document.getElementById('saveBookSubmitBtn').textContent = '💾 Save Book Changes';
+
+      document.getElementById('bookTitle').value = book.title;
+      document.getElementById('bookCategory').value = book.category;
+      document.getElementById('bookPrice').value = book.price;
+      document.getElementById('bookMeta').value = book.meta;
+      document.getElementById('bookCover').value = book.cover;
+      document.getElementById('bookDownloadUrl').value = book.downloadUrl;
+      document.getElementById('bookDesc').value = book.desc;
+      document.getElementById('bookSample').value = book.sample || '';
+
+      document.getElementById('addBookForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelEditBook() {
+      document.getElementById('editingBookId').value = '';
+      document.getElementById('addBookForm').reset();
+      document.getElementById('bookFormHeading').textContent = 'Add New E-Book';
+      document.getElementById('cancelEditBookBtn').style.display = 'none';
+      document.getElementById('saveBookSubmitBtn').textContent = '+ Publish E-Book';
+    }
+
+    /* Create or Update E-Book */
+    function saveBookForm(e) {
+      e.preventDefault();
+      const books = getBooks();
+      const editingId = document.getElementById('editingBookId').value.trim();
+
+      const coverVal = normalizeAssetUrl(document.getElementById('bookCover').value, false);
+      const downloadVal = normalizeAssetUrl(document.getElementById('bookDownloadUrl').value, true);
+
+      const bookData = {
+        id: editingId || ('EB-' + Math.floor(100 + Math.random() * 900)),
+        title: document.getElementById('bookTitle').value.trim(),
+        category: document.getElementById('bookCategory').value,
+        price: Number(document.getElementById('bookPrice').value),
+        meta: document.getElementById('bookMeta').value.trim(),
+        cover: coverVal,
+        downloadUrl: downloadVal,
+        desc: document.getElementById('bookDesc').value.trim(),
+        sample: document.getElementById('bookSample').value.trim()
+      };
+
+      if (editingId) {
+        const idx = books.findIndex(b => b.id === editingId);
+        if (idx !== -1) books[idx] = bookData;
+      } else {
+        books.unshift(bookData);
+      }
+
+      if (!saveBooksToStorage(books)) return;
+
+      // Sync updated downloadUrl to existing orders for this book
+      if (editingId) {
+        const updatedOrders = getOrders().map(o =>
+          o.bookId === editingId ? { ...o, bookTitle: bookData.title, downloadUrl: bookData.downloadUrl } : o
+        );
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updatedOrders));
+      }
+
+      cancelEditBook();
+      renderCatalog();
+      loadAdminData();
+      showToast(editingId ? `Updated "${bookData.title}"!` : `Published "${bookData.title}"!`);
+    }
+
+    function deleteBook(bookId) {
+      const books = getBooks().filter(b => b.id !== bookId);
+      saveBooksToStorage(books);
+      if (document.getElementById('editingBookId').value === bookId) {
+        cancelEditBook();
+      }
+      renderCatalog();
+      loadAdminData();
+      showToast('E-book removed from catalog.');
+    }
+
+    function resetDefaultBooks() {
+      saveBooksToStorage(DEFAULT_BOOKS);
+      cancelEditBook();
+      renderCatalog();
+      loadAdminData();
+      showToast('Restored all 16 default e-books.');
+    }
+
+    function saveStoreSettings(e) {
+      e.preventDefault();
+      const current = getSettings();
+      const newPass = document.getElementById('settingNewPass').value.trim();
+      const updated = {
+        payeeName: document.getElementById('settingPayeeName').value.trim(),
+        upiId: document.getElementById('settingUpiId').value.trim(),
+        sheetWebhook: document.getElementById('settingSheetWebhook').value.trim(),
+        adminPass: newPass ? newPass : current.adminPass
+      };
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(updated));
+      document.getElementById('settingNewPass').value = '';
+      loadAdminData();
+      showToast('UPI & store settings saved.');
+    }
+
+    // Initialize Storefront
+    renderCatalog();
+  </script>
+</body>
+</html>
